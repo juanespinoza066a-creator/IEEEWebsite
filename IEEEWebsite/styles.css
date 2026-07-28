@@ -7,16 +7,35 @@
     --primary-blue: #0077b6;
     --primary-shadow: rgba(0,0,0,.1);
     --primary-shadowChange: rgba(0, 0, 0, 0.18);
+
+    --page-background: #eef4f8;
+    --text-color: #333;
+    --card-background: white;
+    --border-color: black;
 }
 
-/*Main parts consistent across webpage*/
+/**************************/
+/* MAIN PAGE */
+/**************************/
 body{
     margin: 0;
     font-family: Arial, sans-serif;
+    background-color: var(--page-background);
+    color: var(--text-color);
+}
+
+body.dark-mode {
+    --primary-shadow: rgba(0,0,0,.35);
+    --primary-shadowChange: rgba(0, 0, 0, 0.55);
+
+    --page-background: #121820;
+    --text-color: #f1f5f9;
+    --card-background: #1e2936;
+    --border-color: #8294a8;
 }
 
 header{
-    background-color: var(primary-blue);
+    background-color: var(--primary-blue);
     padding: 20px;
 }
 
@@ -49,10 +68,16 @@ section {
     padding: 80px 20px;
 }
 
+#home h1 {
+    animation: fadein-up 2s ease-out forwards;
+}
+
 /*Officers Section*/
 #officers h2{
     text-align: center;
 }
+
+/*officers grid separation*/
 .officers-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(250px, 1fr));
@@ -68,7 +93,7 @@ section {
     margin-bottom: 15px;
 }
 .officers-card{
-    border:1px solid black;
+    border:1px solid var(--border-color);
     border-radius:10px;
     padding:20px;
     box-shadow:0 4px 8px var(--primary-shadow);
@@ -84,6 +109,57 @@ section {
 .officers-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 16px var(--primary-shadowChange);
+    cursor: pointer;
+}
+
+.officers-cardback{
+    border:1px solid var(--border-color);
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 4px 8px var(--primary-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/*officers flippage*/
+.officer-flip-card {
+    perspective: 1000px;
+    position: relative;
+    height: 350px;
+}
+
+.officer-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+}
+
+.officer-flip-card.flipped .officer-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.officer-flip-card .officers-cardback {
+    transform: rotateY(180deg);
+}
+
+.officer-flip-card .officers-card, .officer-flip-card .officers-cardback {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+
+/*officers pictures*/
+.officer-photo {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 /*Events Main Page Effects*/
@@ -98,7 +174,7 @@ section {
 }
 
 .events-card {
-    border: 1px solid black;
+    border: 1px solid var(--border-color);
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0px 4px 8px var(--primary-shadow);
@@ -111,14 +187,36 @@ section {
     top: 10px;
     right: 10px;
     background-color: #e63946;
-    color: white;
+    color: var(--card-background);
     padding: 4px 8px;
     border-radius: 5px;
     font-size: 12px;
     font-weight: bold;
 }
+
+.events-photo {
+    display: block;
+    width: 100%;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 8px;
+    object-fit: cover;
+    
+}
+
+.event-link {
+    text-decoration: none;
+    color: inherit;
+    box-shadow:0 4px 8px var(--primary-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px var(--primary-shadowChange);
+}
 /*Contact Main Page Effects*/
-.contactForm {
+.contact-form {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -126,26 +224,30 @@ section {
     margin: 0 auto;
 }
 
-.contactForm textarea {
+.contact-form textarea {
     min-height: 120px;
     resize: vertical;
 }
 
-.contactForm input, .contactForm textarea {
+.contact-form input, .contact-form textarea {
     padding: 10px;
-    border: 1px solid black;
+    border: 1px solid var(--border-color);
     border-radius:5px;
     width: 100%;
+
+    background-color: var(--card-background);
+    color: var(--text-color);
 }
 
 #contact h2 {
     text-align: center;
 }
-/*Effects for buttons*/
+/*Effects for Buttons*/
+/*general button effects*/
 .button {
     display: inline-block;
     background-color: var(--primary-blue);
-    color: white;
+    color: var(--card-background);
     text-decoration: none;
     padding: 12px 24px;
     margin-top: 15px;
@@ -158,6 +260,71 @@ section {
     background-color: #005f8f;
 }
 
+/*scroll button*/
+#scrolltop-button {
+    position:fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+
+    background-color: var(--primary-blue);
+    color:var(--card-background);
+
+    font-size: 24px;
+    cursor: pointer;
+
+    box-shadow: 0 4px 8px var(--primary-shadow);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#scrolltop-button:hover {
+    background-color: #005f8f;
+    transform: translateY(-3px);
+}
+
+#scrolltop-button {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#scrolltop-button.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/*Animations*/
+/*scroll top button animation*/
+@keyframes fadein-up{
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*content animation appearance*/
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible { 
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /*Device Consideration*/
 @media (max-width: 600px) {
     .officers-grid {
@@ -165,4 +332,55 @@ section {
     }
 }
 
+/*User/Accessibility Consideration*/
+/* @media (prefers-reduced-motion: reduce) {
+    #home h1 {
+        animation: none;
+    }
+} */
+
+/**************************/
+/* HACKATHON PAGE */
+/**************************/
+
+.events-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.event-description {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    margin: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px var(--primary-shadow);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+
+}
+
+.gallery-item figcaption {
+    padding: 12px;
+    background-color: var(--card-background);
+    text-align: center;
+}
 
