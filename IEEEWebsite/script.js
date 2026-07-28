@@ -82,36 +82,63 @@ emailjs.init({
 
 const contactForm = document.querySelector(".contact-form");
 
-contactForm.addEventListener("submit", function(event){
+contactForm.addEventListener("submit", async function(event){
     event.preventDefault();
 
-    const name = document.querySelector("#name").value;
-    const nameTrim = name.trim();
-    const email = document.querySelector("#email").value;
-    const emailTrim = email.trim();
-    const question = document.querySelector("#question").value;
-    const questionTrim = question.trim();
+    const name = document.querySelector("#name");
+    const nameTrim = name.value.trim();
+    const email = document.querySelector("#email");
+    const emailTrim = email.value.trim();
+    const question = document.querySelector("#question");
+    const questionTrim = question.value.trim();
 
     if(nameTrim === "") {
         alert("Please enter your name");
+        name.focus();
         return;
     }
 
     if(!emailTrim.toLowerCase().endsWith("@utrgv.edu")) {
         alert("Please use your UTRGV email");
+        email.focus();
         return;
     }
 
     if(questionTrim === "") {
         alert("Please enter a question");
+        question.focus();
         return;
     }
 
-    emailjs.sendForm(
+    const submitButton = contactForm.querySelector(".button");
+
+    submitButton.textContent = "Sending...";
+    submitButton.disabled = true;
+
+try{
+    await emailjs.sendForm(
     "service_9kyn3i6",
     "template_jzpzoeb",
-    contactForm
-);
+    contactForm);
+
+    submitButton.textContent = "Sent ✓";
+
+    name.value = "";
+    email.value = "";
+    question.value = "";
+}
+catch (error) {
+    submitButton.textContent = "Failed";
+    console.error("Error: ", error);
+}
+finally {
+    submitButton.disabled = false;
+
+    setTimeout(function(){
+        submitButton.textContent = "Submit";
+    }, 3000);
+
+};
    
 });
 
