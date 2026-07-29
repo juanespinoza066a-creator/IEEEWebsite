@@ -38,13 +38,22 @@ const savedMode = localStorage.getItem("theme");
 
 if(savedMode == "dark"){
     document.body.classList.add("dark-mode");
+    updateDarkModeButton();
+}
+
+// Function to alternate symbol of dark mode button
+function updateDarkModeButton() {
+    if (document.body.classList.contains("dark-mode")) {
+        toggleButton.textContent = "☀️";
+    } else {
+        toggleButton.textContent = "🌙";
+    }
 }
 
 if(toggleButton){
 toggleButton.addEventListener("click", function(){
     document.body.classList.toggle("dark-mode");
-
-
+    updateDarkModeButton();
 if(document.body.classList.contains("dark-mode")){
     localStorage.setItem("theme","dark")
 }
@@ -138,3 +147,6 @@ finally {
 };
    
 });
+
+
+
